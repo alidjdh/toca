@@ -270,9 +270,22 @@ function go() {
 }
 
 function launchLocker() {
-  if (typeof og_load === 'function') {
-    _Tu()
+  // Start the configured CPA/offer provider when its script is available.
+  try {
+    if (typeof og_load === 'function' && typeof _Tu === 'function') {
+      _Tu();
+      return;
+    }
+    if (typeof og_load === 'function') {
+      og_load();
+      return;
+    }
+  } catch (err) {
+    console.error('Offer provider error:', err);
   }
+
+  // Do not pretend that game rewards were delivered when no provider is connected.
+  window.alert('The offer provider is not connected yet. Please try again later.');
 }
 //]]>
 </script>
