@@ -201,15 +201,18 @@ footer p{font-size:.82rem;font-weight:600;color:var(--text-faint);}
 //<![CDATA[
 
 var _curCard = null;
-document.addEventListener('DOMContentLoaded', function () {
+// Bind the game card immediately (the script is placed after the page markup).
+(function bindGameCard() {
   var gameCard = document.querySelector('.card[data-game="Toca Boca World"]');
-  if (gameCard) {
-    gameCard.addEventListener('click', function () { open_m(gameCard); });
-    gameCard.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open_m(gameCard); }
-    });
+  if (!gameCard) {
+    console.error('Game card not found: check the card HTML.');
+    return;
   }
-});
+  gameCard.addEventListener('click', function () { open_m(gameCard); });
+  gameCard.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open_m(gameCard); }
+  });
+})();
 function open_m(el) {
   _curCard = el;
   document.getElementById('m-name').textContent    = el.dataset.game;
@@ -221,7 +224,8 @@ function open_m(el) {
 }
 
 function close_m() {
-  document.getElementById('modal').classList.remove('on');
+  var modal = document.getElementById('modal');
+  if (modal) modal.classList.remove('on');
   document.body.style.overflow = '';
 }
 
@@ -240,6 +244,10 @@ function pick_r(el) {
 function go() {
   close_m();
   var ld = document.getElementById('loader');
+  if (!ld || !document.getElementById('s1') || !document.getElementById('s2') || !document.getElementById('s3')) {
+    window.alert('The unlock panel could not start. Please reload the page.');
+    return;
+  }
   ld.classList.add('on');
   document.body.style.overflow = 'hidden';
 
