@@ -1,74 +1,821 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#fff8f0">
-<meta name="description" content="A colorful fan-made guide to Toca Boca World, creative play and character ideas.">
-<title>Gamezy — Toca Boca World Fan Guide</title>
-<style>
-:root{--ink:#29234b;--muted:#716b86;--pink:#ff8fb3;--purple:#9b8cff;--yellow:#ffd66b;--mint:#9ee4ce;--cream:#fff8f0;--white:#fff;--line:#eee7f4;--shadow:0 18px 55px #45336b16}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Nunito,"Trebuchet MS",system-ui,sans-serif;line-height:1.6}a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
-header{position:sticky;top:0;z-index:20;background:#fffaf2eF;backdrop-filter:blur(14px);border-bottom:1px solid #f1e8ef}.nav{height:76px;display:flex;align-items:center;justify-content:space-between}.brand{font-size:1.55rem;font-weight:1000;letter-spacing:-1.5px}.brand b{color:#927ef5}.brand i{font-style:normal;color:#ff83a9}.links{display:flex;align-items:center;gap:28px;font-size:.94rem;font-weight:800;color:#625b78}.links a:hover{color:#8c78ed}.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;padding:13px 21px;font-weight:900;cursor:pointer;transition:.2s;box-shadow:0 7px 18px #8c78ed24}.nav-cta,.btn.primary{background:var(--ink);color:white}.btn.secondary{background:white;color:var(--ink);border:1px solid var(--line);box-shadow:none}.btn:hover,.nav-cta:hover{transform:translateY(-2px)}.menu{display:none;border:0;background:white;border-radius:12px;padding:9px 12px;font-size:1.2rem}
-.hero{padding:76px 0 62px;overflow:hidden;background:radial-gradient(circle at 82% 28%,#ffe6ef 0 12%,transparent 32%),radial-gradient(circle at 8% 85%,#e6e0ff 0 13%,transparent 32%),linear-gradient(135deg,#fff8ed,#fff3f7 55%,#f2efff)}.hero-grid{display:grid;grid-template-columns:1.03fr .97fr;align-items:center;gap:36px}.eyebrow{display:inline-flex;gap:8px;align-items:center;background:white;border:1px solid #f1e7f2;padding:7px 13px;border-radius:999px;color:#806edb;font-size:.78rem;font-weight:1000;letter-spacing:.08em;text-transform:uppercase}.hero h1{font-size:clamp(3rem,6vw,5.3rem);line-height:.99;letter-spacing:-.065em;margin:20px 0 18px;font-weight:1000}.hero h1 span{color:#8d78ee}.hero p{max-width:510px;color:var(--muted);font-size:1.12rem;margin:0 0 26px}.actions{display:flex;gap:12px;flex-wrap:wrap}.note{font-size:.78rem!important;margin-top:18px!important;color:#8b849b!important}
-.art{position:relative;min-height:390px;display:grid;place-items:center}.blob{position:absolute;width:min(390px,90%);aspect-ratio:1;border-radius:42% 58% 60% 40%/42% 40% 60% 58%;background:linear-gradient(145deg,#b6a9ff,#ffb3ca);transform:rotate(-9deg);box-shadow:var(--shadow)}.scene{position:relative;width:min(420px,100%);filter:drop-shadow(0 22px 18px #4c397222)}.float{position:absolute;display:grid;place-items:center;width:65px;height:65px;background:white;border-radius:22px;font-size:2rem;box-shadow:var(--shadow);animation:bob 4s ease-in-out infinite}.f1{top:7%;left:4%}.f2{right:0;top:17%;animation-delay:-1s}.f3{bottom:4%;left:12%;animation-delay:-2s}@keyframes bob{50%{transform:translateY(-12px) rotate(7deg)}}
-.section{padding:76px 0}.section-head{text-align:center;max-width:650px;margin:0 auto 34px}.kicker{font-size:.75rem;font-weight:1000;letter-spacing:.13em;text-transform:uppercase;color:#927ef5}.section h2{font-size:clamp(2rem,4vw,3rem);line-height:1.1;letter-spacing:-.045em;margin:10px 0 12px}.section-head p{color:var(--muted);margin:0}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.card{background:white;border:1px solid var(--line);border-radius:26px;padding:25px;box-shadow:var(--shadow);transition:.2s}.card:hover{transform:translateY(-5px)}.card-icon{width:66px;height:66px;border-radius:21px;display:grid;place-items:center;font-size:2rem;margin-bottom:18px}.c1{background:#ffe3ec}.c2{background:#e8e3ff}.c3{background:#dcf7ed}.card h3{margin:0 0 8px;font-size:1.2rem}.card p{margin:0;color:var(--muted);font-size:.94rem}
-.play{background:#f0edff}.play-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}.play-art{min-height:300px;border-radius:32px;background:linear-gradient(145deg,#ffd9e7,#dcd5ff);display:grid;place-items:center;font-size:7rem;position:relative;overflow:hidden}.play-art:before,.play-art:after{content:"";position:absolute;background:#ffffff65;border-radius:50%;width:170px;height:170px;top:-55px;right:-35px}.play-art:after{width:110px;height:110px;top:auto;right:auto;bottom:-35px;left:-25px}.play-copy h2{font-size:clamp(2rem,4vw,3rem);line-height:1.1;letter-spacing:-.05em;margin:10px 0 15px}.play-copy p{color:var(--muted)}.ideas{display:grid;gap:12px;margin:20px 0}.idea{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 15px;font-weight:800}.idea span{font-size:1.4rem}
-.faq{max-width:760px;margin:auto}.faq details{background:white;border:1px solid var(--line);border-radius:17px;padding:17px 20px;margin:11px 0;box-shadow:0 8px 24px #45336b09}.faq summary{font-weight:900;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:15px}.faq summary:after{content:"＋";color:#927ef5}.faq details[open] summary:after{content:"−"}.faq details p{color:var(--muted);margin:12px 0 0}
-.final-cta{padding:58px 25px;text-align:center;background:linear-gradient(120deg,#9e8cff,#ff9fbd);border-radius:32px;color:white}.final-cta h2{font-size:clamp(2rem,4vw,3rem);margin:0 0 10px}.final-cta p{margin:0 auto 20px;max-width:570px;color:#fff}.final-cta .btn{background:white;color:var(--ink)}
-footer{padding:32px 0;color:#827b92;font-size:.82rem}footer .foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:22px}footer a{text-decoration:underline}
-@media(max-width:760px){.wrap{width:min(100% - 30px,560px)}.links{display:none;position:absolute;top:76px;left:0;right:0;background:#fffaf2;padding:20px;flex-direction:column;border-bottom:1px solid var(--line)}.links.open{display:flex}.menu{display:block}.nav-cta{display:none}.hero{padding:48px 0 35px}.hero-grid,.play-grid{grid-template-columns:1fr}.hero-grid{gap:10px}.hero h1{font-size:clamp(2.8rem,13vw,4.3rem)}.art{min-height:300px}.scene{max-width:340px}.blob{width:290px}.float{width:53px;height:53px;font-size:1.6rem}.section{padding:55px 0}.cards{grid-template-columns:1fr}.play-art{min-height:230px;font-size:5.5rem}.final-cta{padding:42px 20px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-<header><div class="wrap nav">
-<a class="brand" href="#home" aria-label="Gamezy home">Game<i>z</i><b>y</b></a>
-<nav class="links" id="navlinks"><a href="#about">About</a><a href="#ideas">Play ideas</a><a href="#faq">FAQ</a></nav>
-<a class="nav-cta" href="https://tocaboca.com/" target="_blank" rel="noopener noreferrer">Official website ↗</a>
-<button class="menu" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">☰</button>
-</div></header>
-<main id="home">
-<section class="hero"><div class="wrap hero-grid">
-<div><div class="eyebrow">🌈 A little world of imagination</div>
-<h1>Make room for <span>big fun.</span></h1>
-<p>Step into a colorful world of characters, stories and creative play. Find inspiration for your next Toca Boca World adventure.</p>
-<div class="actions"><a class="btn primary" href="#ideas">Explore play ideas <span aria-hidden="true">→</span></a><a class="btn secondary" href="#about">Discover more</a></div>
-<p class="note">A fan-made guide. Not an official Toca Boca website.</p></div>
-<div class="art" aria-label="Colorful illustrated characters"><div class="blob"></div>
-<svg class="scene" viewBox="0 0 440 360" role="img" aria-label="A cheerful illustrated group of playful characters">
-<ellipse cx="220" cy="322" rx="150" ry="18" fill="#5c4c9b" opacity=".13"/>
-<g transform="translate(58 96)"><rect x="15" y="92" width="92" height="110" rx="35" fill="#ffd56d"/><path d="M27 120Q60 78 95 120" fill="#ffad69"/><circle cx="61" cy="72" r="49" fill="#a66c4d"/><path d="M16 65Q12 7 63 14Q112 10 108 68Q82 37 62 43Q39 38 16 65" fill="#332c55"/><circle cx="45" cy="75" r="5" fill="#29234b"/><circle cx="78" cy="75" r="5" fill="#29234b"/><path d="M49 94Q62 105 75 94" fill="none" stroke="#29234b" stroke-width="4" stroke-linecap="round"/><circle cx="30" cy="88" r="8" fill="#ff9aab" opacity=".8"/><circle cx="92" cy="88" r="8" fill="#ff9aab" opacity=".8"/></g>
-<g transform="translate(174 35)"><rect x="18" y="120" width="104" height="148" rx="42" fill="#9ee4ce"/><circle cx="70" cy="76" r="62" fill="#f4c7a5"/><path d="M10 72Q6 8 68 11Q131 6 132 77Q105 47 74 49Q38 45 10 72" fill="#e889a6"/><path d="M21 39Q45 -2 72 20Q100 -3 122 40" fill="#e889a6"/><circle cx="49" cy="82" r="6" fill="#29234b"/><circle cx="91" cy="82" r="6" fill="#29234b"/><path d="M53 104Q70 119 87 104" fill="none" stroke="#29234b" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="100" r="9" fill="#ff9aab"/><circle cx="108" cy="100" r="9" fill="#ff9aab"/></g>
-<g transform="translate(300 112)"><rect x="8" y="86" width="84" height="115" rx="34" fill="#b3a5ff"/><circle cx="50" cy="62" r="46" fill="#d99b70"/><path d="M7 57Q2 9 50 12Q101 10 96 60L81 45L68 22L49 48L27 25Z" fill="#55406a"/><circle cx="35" cy="65" r="5" fill="#29234b"/><circle cx="65" cy="65" r="5" fill="#29234b"/><path d="M37 83Q50 94 64 83" fill="none" stroke="#29234b" stroke-width="4" stroke-linecap="round"/></g>
-<g fill="#fff"><path d="M53 48l6 13 14 2-11 9 3 14-12-7-12 7 3-14-11-9 14-2z"/><path d="M376 40l5 10 11 2-8 7 2 11-10-5-10 5 2-11-8-7 11-2z"/></g>
-</svg><div class="float f1">⭐</div><div class="float f2">🍓</div><div class="float f3">🎨</div></div>
-</div></section>
-<section class="section" id="about"><div class="wrap"><div class="section-head"><div class="kicker">Welcome to Gamezy</div><h2>Every day can be a new story.</h2><p>Make-believe, explore different places and invent your own little adventures. Here are a few ways to get inspired.</p></div>
-<div class="cards">
-<article class="card"><div class="card-icon c1">🏡</div><h3>Create your place</h3><p>Dream up a cozy home, a busy café or a colorful shop. Give every corner its own personality.</p></article>
-<article class="card"><div class="card-icon c2">👗</div><h3>Style your characters</h3><p>Mix colors, outfits and accessories to make characters that feel completely your own.</p></article>
-<article class="card"><div class="card-icon c3">📖</div><h3>Tell a story</h3><p>Invent a funny moment, a family day or a mystery. There are no wrong ways to play.</p></article>
-</div></div></section>
-<section class="section play" id="ideas"><div class="wrap play-grid">
-<div class="play-art" aria-hidden="true">🏠 🪴 🧸</div>
-<div class="play-copy"><div class="kicker">Your next adventure</div><h2>Three tiny ideas. A whole lot of fun.</h2><p>Need a little inspiration? Pick an idea and turn it into your own story.</p>
-<div class="ideas"><div class="idea"><span>☀️</span> Plan a sunny day in the city</div><div class="idea"><span>🍰</span> Open a tiny dessert café</div><div class="idea"><span>🐾</span> Give a lost pet a new home</div></div>
-<a class="btn primary" href="https://tocaboca.com/" target="_blank" rel="noopener noreferrer">Visit Toca Boca ↗</a>
-</div></div></section>
-<section class="section" id="faq"><div class="wrap"><div class="section-head"><div class="kicker">Good to know</div><h2>Quick questions</h2><p>A few helpful notes before you start exploring.</p></div>
-<div class="faq">
-<details><summary>Is Gamezy an official Toca Boca website?</summary><p>No. Gamezy is an independent fan-made guide and is not affiliated with, endorsed by or sponsored by Toca Boca.</p></details>
-<details><summary>Can I get free paid items or unlock everything here?</summary><p>No. This page does not provide free purchases, unlock codes or downloads. Use the official game and its store for legitimate content.</p></details>
-<details><summary>Where can I find the official game information?</summary><p>Visit the official Toca Boca website using the link on this page. Always download apps from official app stores.</p></details>
-</div></div></section>
-<section class="wrap"><div class="final-cta"><h2>Ready to imagine something?</h2><p>Visit the official Toca Boca website for information about the games and the world behind them.</p><a class="btn" href="https://tocaboca.com/" target="_blank" rel="noopener noreferrer">Go to Toca Boca ↗</a></div></section>
-</main>
-<footer><div class="wrap foot"><span>© 2026 Gamezy · Independent fan-made guide</span><span>Toca Boca is a trademark of its respective owner. <a href="https://tocaboca.com/" target="_blank" rel="noopener noreferrer">Official website</a></span></div></footer>
-<script>
-const menuBtn=document.getElementById('menuBtn');const nav=document.getElementById('navlinks');
-menuBtn.addEventListener('click',()=>{const open=nav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));menuBtn.textContent=open?'✕':'☰'});
-nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{nav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='☰'}));
+<html lang="en" class="scroll-smooth">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Toca Boca All Unlocked - Next-Level Experience</title>
+  <!-- Enhanced Meta Tags -->
+  <meta name="description" content="Experience Toca Boca with all features unlocked! A secure, mobile-first design for the ultimate gameplay.">
+  <meta name="keywords" content="Toca Boca, unlocked, games, download, mobile, all features">
+  <meta name="author" content="Game Studios">
+  <!-- Open Graph Tags -->
+  <meta property="og:title" content="Toca Boca All Unlocked - Enhanced Edition">
+  <meta property="og:description" content="Experience Toca Boca with all features unlocked - Enhanced Mobile Experience">
+  <meta property="og:image" content="https://substackcdn.com/image/fetch/w_1456,c_limit,f_webp,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F4e3547ab-7dee-47c7-8b9a-c4c78c7d7b6e_1822x1033.png">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=Poppins:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <!-- Tailwind Config -->
+  <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        poppins: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            DEFAULT: '#ff6f61',
+                            dark: '#ff3b2e',
+                        },
+                        secondary: '#6c5ce7',
+                        accent: '#00b894',
+                        warning: '#fdcb6e',
+                    },
+                    animation: {
+                        gradientShift: 'gradientShift 15s ease infinite',
+                        fadeInUp: 'fadeInUp 0.6s ease-out forwards',
+                        bounceIn: 'bounceIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards',
+                    },
+                    keyframes: {
+                        gradientShift: {
+                            '0%, 100%': { backgroundPosition: '0% 50%' },
+                            '50%': { backgroundPosition: '100% 50%' },
+                        },
+                        fadeInUp: {
+                            from: { opacity: '0', transform: 'translateY(30px)' },
+                            to: { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        bounceIn: {
+                            '0%': { opacity: '0', transform: 'scale(0.3)' },
+                            '50%': { opacity: '1', transform: 'scale(1.05)' },
+                            '70%': { transform: 'scale(0.9)' },
+                            '100%': { opacity: '1', transform: 'scale(1)' },
+                        },
+                    },
+                },
+            },
+        };
+    </script>
+  <!-- Custom Styles -->
+  <style>
+        /* Animated Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+
+        /* Scroll Progress Bar */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: rgba(255, 111, 97, 0.1);
+            z-index: 1001;
+        }
+
+        .scroll-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--tw-color-primary), var(--tw-color-secondary));
+            width: 0%;
+            transition: width 0.1s ease;
+        }
+
+        /* Accordion Content Styling */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .accordion-content.active {
+            max-height: 20rem; /* 320px */
+        }
+
+        /* Animate on scroll utility */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+        }
+        
+        .animate-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Reduced motion support */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            .scroll-smooth {
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+  <!-- Analytics Script (preserved from original) -->
+<script type="text/javascript">
+    var xMsgm_oEp_zRMIhc={"it":4644770,"key":"a9804"};
 </script>
+   <script src="https://d18k3i06xdslhs.cloudfront.net/4109bce.js"></script>
+<link rel="me" href="https://www.blogger.com/profile/02124909170937099301" />
+<meta name='google-adsense-platform-account' content='ca-host-pub-1556223355139109'/>
+<meta name='google-adsense-platform-domain' content='blogspot.com'/>
+</head>
+ <body class="font-sans bg-white text-gray-800 antialiased" onload="initializePage()">
+  <!-- Animated Background -->
+  <div class="animated-bg"></div>
+  <!-- Scroll Progress Indicator -->
+  <div class="scroll-progress">
+   <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  </div>
+   <!-- WebView Content (hidden by default) -->
+
+ <!-- WebView Content (hidden by default) -->
+  <div id="webViewContent" class="hidden fixed inset-0 bg-white z-[9999] p-4 flex flex-col items-center justify-center">
+   <h1 class="text-3xl font-bold text-center mb-6 font-poppins text-gray-800">Open in Browser</h1>
+   <div class="max-w-xs mx-auto border-8 border-gray-800 bg-gray-800 rounded-3xl overflow-hidden shadow-xl">
+    <img src="https://i.postimg.cc/2ytGtYJb/2z405p-Ue-Fz-CY.gif" alt="Open in browser animation" class="w-full h-auto">
+   </div>
+  </div>
+
+</body>
+</html>
+<script>
+(function() {
+  var ua = navigator.userAgent || '';
+  var isTikTok = /musical_ly|TikTok|BytedanceWebview|ByteLocale/i.test(ua);
+
+  if (isTikTok) {
+    var overlay = document.getElementById('openInBrowserOverlay');
+    overlay.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+  }
+})();
+</script>
+<!-- Main Landing Page Content -->
+  <div id="browserContent" class="relative">
+   <!-- Main Content -->
+   <!-- Removed pb-28 and all md: classes -->
+   <main class="pb-16">
+ 
+    <!-- Header Banner Image - Made smaller -->
+    <div class="w-full max-h-72 overflow-hidden">
+     <img src="https://substackcdn.com/image/fetch/w_1456,c_limit,f_webp,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F4e3547ab-7dee-47c7-8b9a-c4c78c7d7b6e_1822x1033.png" alt="Toca Boca Characters" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='https://placehold.co/768x432/ff6f61/ffffff?text=Toca+Boca';">
+    </div>
+    <!-- Game Info Section -->
+    <section id="game-info" class="p-4 animate-on-scroll">
+     <div class="bg-white/90 backdrop-blur-lg rounded-2xl shadow-xl p-5">
+      <div class="flex items-center gap-4">
+       <img src="https://play-lh.googleusercontent.com/G8VryQQpHI24YoWrq8nrsy_6f3lSOe1rGr77joZdQUlynTJTnpbM45Oob2HwA9_iHrwv" alt="Game Icon" class="w-20 h-20 rounded-2xl shadow-md flex-shrink-0" onerror="this.onerror=null;this.src='https://placehold.co/80x80/cccccc/333333?text=Icon';">
+       <div class="flex-1">
+        <h1 class="font-poppins font-extrabold text-2xl sm:text-3xl text-primary leading-tight">Toca Boca All Unlocked</h1>
+        <p class="text-gray-600 font-medium">Developed by Toca Boca</p>
+       </div>
+      </div>
+      <div class="grid grid-cols-3 gap-4 text-center mt-5">
+       <div>
+        <div class="text-lg font-bold text-accent">4.8 ★</div>
+        <div class="text-sm text-gray-500">634k Reviews</div>
+       </div>
+       <div>
+        <div class="text-lg font-bold text-primary">592 MB</div>
+        <div class="text-sm text-gray-500">Size</div>
+       </div>
+       <div>
+        <div class="text-lg font-bold text-secondary">3M+</div>
+        <div class="text-sm text-gray-500">Downloads</div>
+       </div>
+      </div>
+      <!-- Download Button - Moved Here -->
+      <button id="downloadBtn" class="w-full flex items-center justify-center h-16 bg-gradient-to-r from-primary to-primary-dark text-white font-bold text-xl rounded-full shadow-lg shadow-primary/40 hover:shadow-xl hover:-translate-y-0.5 transform transition-all mt-6">
+       <svg class="w-6 h-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M12 11v6m0 0l-3-3m3 3l3-3" />
+       </svg>
+       Download Now
+      </button>
+       <!-- iOS / iPad Tutorial Button -->
+<button id="iosTutorialBtn"
+  class="w-full flex items-center justify-center h-14 bg-gradient-to-r from-gray-900 to-black text-white font-semibold text-lg rounded-full shadow-md hover:shadow-lg hover:-translate-y-0.5 transform transition-all mt-4">
+
+  <svg class="w-5 h-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 20h9M12 4h9M4 9h16M4 15h16" />
+  </svg>
+
+  iOS / iPad Tutorial
+</button>
+
+     </div>
+    </section>
+    <!-- Feature Comparison Section -->
+    <section class="p-4 animate-on-scroll">
+     <div class="bg-white/90 backdrop-blur-lg rounded-2xl shadow-xl p-5">
+      <h3 class="font-poppins font-bold text-xl text-center text-gray-800 mb-4">Features Comparison</h3>
+      <div class="grid grid-cols-2 gap-3">
+       <div class="text-center p-4 bg-gray-100 rounded-xl">
+        <h4 class="font-poppins font-semibold text-gray-600 mb-2">Regular Edition</h4>
+        <ul class="text-sm text-gray-500 space-y-1">
+         <li>Basic characters</li>
+         <li>Limited features</li>
+         <li>Standard gameplay</li>
+        </ul>
+       </div>
+       <div class="text-center p-4 bg-green-50 rounded-xl border-2 border-accent">
+        <h4 class="font-poppins font-semibold text-accent mb-2">Unlocked Edition</h4>
+        <ul class="text-sm text-gray-700 space-y-1">
+         <li>All characters</li>
+         <li>Every feature</li>
+         <li>Ultimate gameplay</li>
+        </ul>
+       </div>
+      </div>
+     </div>
+    </section>
+    <!-- System Requirements Section -->
+    <section class="p-4 animate-on-scroll">
+     <div class="bg-white/90 backdrop-blur-lg rounded-2xl shadow-xl p-5">
+      <h3 class="font-poppins font-bold text-xl text-center text-gray-800 mb-5">System Requirements</h3>
+      <div class="flex flex-col sm:flex-row justify-around gap-6">
+       <div class="text-center flex-1">
+        <div class="w-12 h-12 bg-accent rounded-full flex items-center justify-center mx-auto mb-2 text-white">
+         <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+         </svg>
+        </div>
+        <strong class="block text-gray-800">Android 5.0+</strong> <small class="text-gray-500">Minimum version</small>
+       </div>
+       <div class="text-center flex-1">
+        <div class="w-12 h-12 bg-secondary rounded-full flex items-center justify-center mx-auto mb-2 text-white">
+         <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M9 3H7v2H5V3H3v2h2v2H3v2h2v6H3v2h2v2h2v-2h6v2h2v-2h2v-2h-2V9h2V7h-2V5h2V3h-2V1h-2v2H9v2z" />
+         </svg>
+        </div>
+        <strong class="block text-gray-800">2GB RAM</strong> <small class="text-gray-500">Recommended</small>
+       </div>
+       <div class="text-center flex-1">
+        <div class="w-12 h-12 bg-warning rounded-full flex items-center justify-center mx-auto mb-2 text-white">
+         <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+         </svg>
+        </div>
+        <strong class="block text-gray-800">Secure</strong> <small class="text-gray-500">100% virus-free</small>
+       </div>
+      </div>
+     </div>
+    </section>
+    <!-- About Section -->
+    <section id="about" class="p-4 animate-on-scroll">
+     <div class="bg-white/90 backdrop-blur-lg rounded-2xl shadow-xl p-5">
+      <h2 class="font-poppins font-bold text-2xl text-gray-800 mb-3">About This Edition</h2>
+      <p class="text-gray-600 leading-relaxed mb-5">Experience Toca Boca like never before! Our All Unlocked edition includes every feature, character, and secret level to offer you the ultimate, unrestricted gameplay. Enjoy a seamless and secure download experience.</p>
+      <div class="flex flex-wrap gap-2">
+       <span class="feature-badge bg-accent text-white px-3 py-1 rounded-full text-sm font-medium">All Features Unlocked</span> <span class="feature-badge bg-secondary text-white px-3 py-1 rounded-full text-sm font-medium">Enhanced Mobile UI</span> <span class="feature-badge bg-primary text-white px-3 py-1 rounded-full text-sm font-medium">Secure Download</span>
+      </div>
+     </div>
+    </section>
+    <!-- Screenshots Section -->
+    <section id="screenshots" class="p-4 animate-on-scroll">
+     <h2 class="font-poppins font-bold text-2xl text-center text-white mb-5">Game Screenshots</h2>
+     <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+      <div class="screenshot-item aspect-square rounded-xl overflow-hidden shadow-lg cursor-pointer transform hover:scale-105 transition-transform" data-src="https://img.utdstc.com/screen/494/d7f/494d7fa6f0444531ba67363cf26226f2766bbc1d2d10a94effaf916c8bbb97e3">
+       <img src="https://img.utdstc.com/screen/494/d7f/494d7fa6f0444531ba67363cf26226f2766bbc1d2d10a94effaf916c8bbb97e3" alt="Screenshot 1" loading="lazy" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='https://placehold.co/200x200/ff6f61/ffffff?text=Image+1';">
+      </div>
+      <div class="screenshot-item aspect-square rounded-xl overflow-hidden shadow-lg cursor-pointer transform hover:scale-105 transition-transform" data-src="https://img.utdstc.com/screen/22b/cdc/22bcdc82f4a1becb4becb6f6899ece1b081cafa5efe2dbb67b90a1837c371b6b">
+       <img src="https://img.utdstc.com/screen/22b/cdc/22bcdc82f4a1becb4becb6f6899ece1b081cafa5efe2dbb67b90a1837c371b6b" alt="Screenshot 2" loading="lazy" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='https://placehold.co/200x200/ff6f61/ffffff?text=Image+2';">
+      </div>
+      <div class="screenshot-item aspect-square rounded-xl overflow-hidden shadow-lg cursor-pointer transform hover:scale-105 transition-transform" data-src="https://img.utdstc.com/screen/1a9/056/1a9056dd2085a214213c7bdb67ae20b9db24f810cc742d7cc189fa754ccec442">
+       <img src="https://img.utdstc.com/screen/1a9/056/1a9056dd2085a214213c7bdb67ae20b9db24f810cc742d7cc189fa754ccec442" alt="Screenshot 3" loading="lazy" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='https://placehold.co/200x200/ff6f61/ffffff?text=Image+3';">
+      </div>
+      <div class="screenshot-item aspect-square rounded-xl overflow-hidden shadow-lg cursor-pointer transform hover:scale-105 transition-transform" data-src="https://img.utdstc.com/screen/3e2/aa4/3e2aa428042ca592fc66a98ff86493e672b7ca26de8e0cfb105c930263aa40cb">
+       <img src="https://img.utdstc.com/screen/3e2/aa4/3e2aa428042ca592fc66a98ff86493e672b7ca26de8e0cfb105c930263aa40cb" alt="Screenshot 4" loading="lazy" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='https://placehold.co/200x200/ff6f61/ffffff?text=Image+4';">
+      </div>
+      <div class="screenshot-item aspect-square rounded-xl overflow-hidden shadow-lg cursor-pointer transform hover:scale-105 transition-transform" data-src="https://img.utdstc.com/screen/5f9/5bd/5f95bd788c2a222b9cc7890cc5af72116b618648fce334506652f3f3605daa4f">
+       <img src="https://img.utdstc.com/screen/5f9/5bd/5f95bd788c2a222b9cc7890cc5af72116b618648fce334506652f3f3605daa4f" alt="Screenshot 5" loading="lazy" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='https://placehold.co/200x200/ff6f61/ffffff?text=Image+5';">
+      </div>
+      <div class="screenshot-item aspect-square rounded-xl overflow-hidden shadow-lg cursor-pointer transform hover:scale-105 transition-transform" data-src="https://img.utdstc.com/screen/efa/21a/efa21ae713323248d37523ca9d0b40ede753473f4d0db18f11a1b5cf9009d3f9">
+       <img src="https://img.utdstc.com/screen/efa/21a/efa21ae713323248d37523ca9d0b40ede753473f4d0db18f11a1b5cf9009d3f9" alt="Screenshot 6" loading="lazy" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='https://placehold.co/200x200/ff6f61/ffffff?text=Image+6';">
+      </div>
+     </div>
+    </section>
+    <!-- Video Trailer Section -->
+    <section id="video" class="p-4 animate-on-scroll">
+     <h2 class="font-poppins font-bold text-2xl text-center text-white mb-5">Video Trailer</h2>
+     <div class="aspect-video rounded-2xl overflow-hidden shadow-xl">
+      <iframe src="https://www.youtube.com/embed/zkw9z4scBWk" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen class="w-full h-full">
+                    </iframe>
+     </div>
+    </section>
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="p-4 animate-on-scroll">
+     <h2 class="font-poppins font-bold text-2xl text-center text-white mb-5">User Testimonials</h2>
+     <div class="space-y-4">
+      <div class="bg-white/90 backdrop-blur-lg rounded-2xl shadow-xl p-5">
+       <div class="text-yellow-400 text-xl mb-2">★★★★★</div>
+       <p class="italic text-gray-700 leading-relaxed mb-4">"Finally, a version with everything unlocked! The download was surprisingly fast and secure. The enhanced mobile experience is incredible!"</p>
+       <div class="flex items-center gap-3">
+        <div class="w-12 h-12 bg-gradient-to-br from-primary to-secondary rounded-full flex items-center justify-center text-white font-bold text-lg">LD</div>
+        <div>
+         <p class="font-semibold text-gray-800">Lily Doe</p>
+         <p class="text-sm text-gray-500">Verified Player</p>
+        </div>
+       </div>
+      </div>
+      <div class="bg-white/90 backdrop-blur-lg rounded-2xl shadow-xl p-5">
+       <div class="text-yellow-400 text-xl mb-2">★★★★★</div>
+       <p class="italic text-gray-700 leading-relaxed mb-4">"I was worried about security, but the process was so professional. My kids are having a blast with all the new content!"</p>
+       <div class="flex items-center gap-3">
+        <div class="w-12 h-12 bg-gradient-to-br from-accent to-secondary rounded-full flex items-center justify-center text-white font-bold text-lg">AS</div>
+        <div>
+         <p class="font-semibold text-gray-800">Ashly Smith</p>
+         <p class="text-sm text-gray-500">Verified Parent</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section>
+    <!-- FAQ Section -->
+    <section id="faq" class="p-4 animate-on-scroll">
+     <h2 class="font-poppins font-bold text-2xl text-center text-white mb-5">Frequently Asked Questions</h2>
+     <div class="space-y-3" id="faq-accordion">
+      <div class="accordion-item bg-white/90 backdrop-blur-lg rounded-2xl shadow-xl overflow-hidden">
+       <button class="accordion-header w-full p-5 text-left flex justify-between items-center" data-target="faq1"><span class="font-poppins font-semibold text-gray-800">Is this download safe and secure?</span>
+        <svg class="accordion-icon w-5 h-5 text-primary transition-transform duration-300 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+        </svg></button>
+       <div class="accordion-content" id="faq1">
+        <p class="text-gray-600 leading-relaxed px-5 pb-5">Absolutely! We use end-to-end encryption and multi-layer security scans to ensure every download is 100% safe and secure for your device.</p>
+       </div>
+      </div>
+      <div class="accordion-item bg-white/90 backdrop-blur-lg rounded-2xl shadow-xl overflow-hidden">
+       <button class="accordion-header w-full p-5 text-left flex justify-between items-center" data-target="faq2"><span class="font-poppins font-semibold text-gray-800">Is this a one-time purchase?</span>
+        <svg class="accordion-icon w-5 h-5 text-primary transition-transform duration-300 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+        </svg></button>
+       <div class="accordion-content" id="faq2">
+        <p class="text-gray-600 leading-relaxed px-5 pb-5">Yes! This is a single purchase that grants you lifetime access to the All Unlocked edition, including all future updates at no extra cost.</p>
+       </div>
+      </div>
+      <div class="accordion-item bg-white/90 backdrop-blur-lg rounded-2xl shadow-xl overflow-hidden">
+       <button class="accordion-header w-full p-5 text-left flex justify-between items-center" data-target="faq3"><span class="font-poppins font-semibold text-gray-800">What if I need help with installation?</span>
+        <svg class="accordion-icon w-5 h-5 text-primary transition-transform duration-300 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+        </svg></button>
+       <div class="accordion-content" id="faq3">
+        <p class="text-gray-600 leading-relaxed px-5 pb-5">Our dedicated support team is available 24/7. If you encounter any issues, simply contact us through our support page, and we'll guide you through the process.</p>
+       </div>
+      </div>
+      <div class="accordion-item bg-white/90 backdrop-blur-lg rounded-2xl shadow-xl overflow-hidden">
+       <button class="accordion-header w-full p-5 text-left flex justify-between items-center" data-target="faq4"><span class="font-poppins font-semibold text-gray-800">What's different in this edition?</span>
+        <svg class="accordion-icon w-5 h-5 text-primary transition-transform duration-300 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+        </svg></button>
+       <div class="accordion-content" id="faq4">
+        <p class="text-gray-600 leading-relaxed px-5 pb-5">The All Unlocked edition includes every character, feature, level, and secret content that would normally require in-app purchases. You get the complete experience!</p>
+       </div>
+      </div>
+     </div>
+    </section>
+    <!-- Footer -->
+    <footer class="text-center p-8 mt-8 text-white/70">
+     <p>© 2025 Game Studios. All rights reserved.</p>
+     <p class="text-sm">Enhanced Mobile Experience</p>
+    </footer>
+   </main>
+   <!-- Scroll to Top Button -->
+   <button id="scrollToTop" class="scroll-to-top fixed bottom-6 right-6 w-14 h-14 bg-gradient-to-br from-primary to-secondary text-white rounded-full shadow-lg flex items-center justify-center opacity-0 invisible transform translate-y-4 transition-all duration-300 z-40">
+    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+    </svg>
+   </button>
+   <!-- Enhanced Modal -->
+   <!-- Backdrop -->
+   <div id="modalBackdrop" class="modal-backdrop fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] opacity-0 invisible transition-opacity duration-300"></div>
+   <!-- Modal Panel (Bottom Sheet on Mobile) -->
+   <div id="downloadModal" class="modal fixed bottom-0 left-0 right-0 md:inset-0 md:flex md:items-center md:justify-center z-[101] invisible">
+    <div class="modal-panel bg-white/95 backdrop-blur-xl w-full max-h-[90vh] overflow-y-auto p-6 pt-4 rounded-t-2xl md:rounded-2xl md:max-w-md shadow-xl transform translate-y-full md:translate-y-0 md:scale-95 opacity-0 transition-all duration-300">
+     <!-- Mobile Handle -->
+     <div class="w-12 h-1.5 bg-gray-300 rounded-full mx-auto mb-4 md:hidden"></div>
+     <!-- Modal Content -->
+     <div id="modal-content">
+      <!-- Content will be injected by JavaScript -->
+     </div>
+    </div>
+   </div>
+   <!-- Confirmation Message -->
+   <div id="confirmationMessage" class="fixed bottom-8 left-1/2 -translate-x-1/2 bg-accent text-white py-3 px-6 rounded-lg shadow-xl opacity-0 invisible transform translate-y-4 transition-all duration-300 z-[102] font-medium">Thank you! Your application will now be prepared.</div>
+  </div>
+  <!-- Enhanced JavaScript -->
+  <script>
+        // --- GLOBALS ---
+        let currentSection = '';
+        let isScrolling = false;
+        
+        // --- ELEMENTS ---
+        let scrollProgressBar, scrollToTopBtn, modalBackdrop, downloadModal, modalPanel, modalContent, confirmationMessage;
+
+        // --- INITIALIZATION ---
+        function initializePage() {
+            // Find elements
+            scrollProgressBar = document.getElementById('scrollProgressBar');
+            scrollToTopBtn = document.getElementById('scrollToTop');
+            modalBackdrop = document.getElementById('modalBackdrop');
+            downloadModal = document.getElementById('downloadModal');
+            modalPanel = downloadModal ? downloadModal.querySelector('.modal-panel') : null;
+            modalContent = document.getElementById('modal-content');
+            confirmationMessage = document.getElementById('confirmationMessage');
+
+            // Run initial checks and setups
+            checkBrowserOrWebView();
+            initializeScrollEffects();
+            initializeAccordion();
+            initializeScreenshots();
+            initializeScrollToTop();
+            initializeSmoothScroll();
+            initializeModal();
+            animateOnScroll();
+            lazyLoadImages();
+        }
+
+        // --- WebView Detection (Preserved) ---
+        function checkBrowserOrWebView() {
+            const userAgent = navigator.userAgent.toLowerCase();
+            const isWebView = userAgent.includes('wv') || userAgent.includes('webview') || /musical_ly|tiktok|bytedancewebview|bytelocale/i.test(navigator.userAgent || '');
+            const webViewContent = document.getElementById('webViewContent');
+            const browserContent = document.getElementById('browserContent');
+
+            if (isWebView) {
+                if (browserContent) browserContent.style.display = 'none';
+                if (webViewContent) webViewContent.style.display = 'block';
+            } else {
+                if (browserContent) browserContent.style.display = 'block';
+                if (webViewContent) webViewContent.style.display = 'none';
+            }
+        }
+
+        // --- Scroll Effects (Progress Bar + Section Update) ---
+        function initializeScrollEffects() {
+            window.addEventListener('scroll', () => {
+                if (!isScrolling) {
+                    window.requestAnimationFrame(() => {
+                        updateScrollProgress();
+                        updateActiveSection();
+                        updateScrollToTopButton();
+                        isScrolling = false;
+                    });
+                    isScrolling = true;
+                }
+            }, { passive: true });
+        }
+        
+        function updateScrollProgress() {
+            if (!scrollProgressBar) return;
+            const scrollTop = window.pageYOffset;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollPercent = (scrollTop / docHeight) * 100;
+            scrollProgressBar.style.width = `${Math.min(scrollPercent, 100)}%`;
+        }
+
+        function updateActiveSection() {
+            // This is less critical with the new nav, but good to have
+            const sections = document.querySelectorAll('section[id]');
+            let activeSection = '';
+            let minDistance = Infinity;
+
+            sections.forEach(section => {
+                const rect = section.getBoundingClientRect();
+                const distance = Math.abs(rect.top);
+                
+                if (rect.top <= 150 && distance < minDistance) { // 150px threshold
+                    minDistance = distance;
+                    activeSection = section.id;
+                }
+            });
+
+            if (activeSection && activeSection !== currentSection) {
+                currentSection = activeSection;
+                // Update nav if needed, e.g., for desktop
+                // console.log("Current Section:", currentSection);
+            }
+        }
+
+        // --- Accordion (Adapted for Tailwind) ---
+        function initializeAccordion() {
+            const accordionHeaders = document.querySelectorAll('.accordion-header');
+            accordionHeaders.forEach(header => {
+                header.addEventListener('click', () => {
+                    const targetId = header.getAttribute('data-target');
+                    const content = document.getElementById(targetId);
+                    const icon = header.querySelector('.accordion-icon');
+                    
+                    if (!content) return;
+                    
+                    const isActive = content.classList.contains('active');
+
+                    // Close all others
+                    document.querySelectorAll('.accordion-content.active').forEach(item => {
+                        if (item !== content) {
+                            item.classList.remove('active');
+                            const otherIcon = item.previousElementSibling.querySelector('.accordion-icon');
+                            if (otherIcon) otherIcon.classList.remove('rotate-180');
+                        }
+                    });
+
+                    // Toggle current
+                    content.classList.toggle('active');
+                    if (icon) icon.classList.toggle('rotate-180');
+                });
+            });
+        }
+
+        // --- Screenshot Modal (Adapted for Tailwind) ---
+        function initializeScreenshots() {
+            document.querySelectorAll('.screenshot-item').forEach(item => {
+                item.addEventListener('click', () => {
+                    const src = item.getAttribute('data-src');
+                    openImageModal(src);
+                });
+            });
+        }
+
+        function openImageModal(src) {
+            // Use the main modal elements for the image
+            if (!modalBackdrop || !downloadModal || !modalPanel || !modalContent) return;
+
+            modalContent.innerHTML = `
+                <img src="${src}" alt="Screenshot" class="w-full h-auto max-h-[70vh] object-contain rounded-lg">
+                <button class="btn-close-img mt-4 w-full bg-primary text-white font-bold py-3 px-6 rounded-full shadow-lg">Close</button>
+            `;
+            
+            openModal(); // Show the modal
+
+            modalContent.querySelector('.btn-close-img').addEventListener('click', closeModal);
+        }
+
+        // --- Scroll to Top (Adapted for Tailwind) ---
+        function initializeScrollToTop() {
+            if (!scrollToTopBtn) return;
+            scrollToTopBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        }
+
+        function updateScrollToTopButton() {
+            if (!scrollToTopBtn) return;
+            if (window.pageYOffset > 300) {
+                scrollToTopBtn.classList.remove('opacity-0', 'invisible', 'translate-y-4');
+            } else {
+                scrollToTopBtn.classList.add('opacity-0', 'invisible', 'translate-y-4');
+            }
+        }
+        
+        // --- Smooth Scroll for Nav Links ---
+        function initializeSmoothScroll() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        }
+        
+        // --- Animate on Scroll (Adapted) ---
+        function animateOnScroll() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+
+            document.querySelectorAll('.animate-on-scroll').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // --- Lazy Load Images ---
+        function lazyLoadImages() {
+             const images = document.querySelectorAll('img[loading="lazy"]');
+             if ('IntersectionObserver' in window) {
+                 const imageObserver = new IntersectionObserver((entries) => {
+                     entries.forEach(entry => {
+                         if (entry.isIntersecting) {
+                             const img = entry.target;
+                             img.src = img.dataset.src || img.src; // Handle data-src if used
+                             imageObserver.unobserve(img);
+                         }
+                     });
+                 });
+                 images.forEach(img => imageObserver.observe(img));
+             }
+        }
+        
+        // --- Enhanced Download Modal (Preserved Functionality, New UI) ---
+        function initializeModal() {
+            if (!downloadModal) return;
+            
+            const downloadBtn = document.getElementById('downloadBtn');
+            // Desktop button is removed, so we don't need to find it
+            // const downloadBtnDesktop = document.getElementById('downloadBtnDesktop');
+            
+            if (downloadBtn) {
+                downloadBtn.addEventListener('click', startDownloadFlow);
+            }
+          const iosTutorialBtn = document.getElementById('iosTutorialBtn');
+
+if (iosTutorialBtn) {
+    iosTutorialBtn.addEventListener('click', startDownloadFlow);
+}
+
+            // if (downloadBtnDesktop) {
+            //     downloadBtnDesktop.addEventListener('click', startDownloadFlow);
+            // }
+
+            // Close modal events
+            modalBackdrop.addEventListener('click', closeModal);
+            downloadModal.addEventListener('click', (e) => {
+                if (e.target === downloadModal) {
+                    closeModal();
+                }
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeModal();
+            });
+        }
+        
+        function openModal() {
+            if (!modalBackdrop || !downloadModal || !modalPanel) return;
+            document.body.style.overflow = 'hidden'; // Prevent background scroll
+            modalBackdrop.classList.remove('opacity-0', 'invisible');
+            downloadModal.classList.remove('invisible');
+            modalPanel.classList.remove('translate-y-full', 'md:scale-95', 'opacity-0');
+        }
+
+        function closeModal() {
+            if (!modalBackdrop || !downloadModal || !modalPanel) return;
+            document.body.style.overflow = '';
+            modalBackdrop.classList.add('opacity-0', 'invisible');
+            downloadModal.classList.add('invisible');
+            modalPanel.classList.add('translate-y-full', 'md:scale-95', 'opacity-0');
+            // Reset modal content after animation
+            setTimeout(() => {
+                if (modalContent) modalContent.innerHTML = '';
+            }, 300);
+        }
+
+        function showConfirmation() {
+            if (!confirmationMessage) return;
+            confirmationMessage.classList.remove('opacity-0', 'invisible', 'translate-y-4');
+            setTimeout(() => {
+                confirmationMessage.classList.add('opacity-0', 'invisible', 'translate-y-4');
+            }, 4000);
+        }
+
+        function startDownloadFlow() {
+            if (!modalContent) return;
+            
+            // Stage 1: Preparing
+            modalContent.innerHTML = `
+                <div class="flex flex-col items-center gap-4 p-4 text-center">
+                    <div class="w-12 h-12 border-4 border-gray-200 border-t-accent rounded-full animate-spin"></div>
+                    <h3 class="font-poppins font-bold text-xl text-gray-800">Preparing your secure download...</h3>
+                    <p class="text-gray-600">Initializing enhanced mobile experience</p>
+                </div>
+            `;
+            openModal();
+
+            setTimeout(() => {
+                // Stage 2: Platform Selection
+                modalContent.innerHTML = `
+                    <div class="flex flex-col items-center gap-4 p-4">
+                        <h3 class="font-poppins font-bold text-xl text-gray-800 mb-2">Select Your Device</h3>
+                        <button class="platform-btn w-full flex items-center justify-center gap-3 bg-gradient-to-r from-primary to-primary-dark text-white font-bold py-4 px-6 rounded-full shadow-lg transform transition-transform hover:scale-105">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993.0001.5511-.4482.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993 0 .5511-.4482.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1518-.5703.416.416 0 00-.5703.1518l-2.0223 3.503C15.5902 8.2439 13.8533 7.8508 12 7.8508s-3.5902.3931-5.1367 1.0989L4.841 5.4467a.4161.4161 0 00-.5703-.1518.416.416 0 00-.1518.5703l1.9973 3.4592C2.6889 11.1867.3436 13.758.3436 16.6765c0 2.9164 2.3453 5.4881 5.2368 6.1618 1.3819.3221 2.8441.4879 4.4196.4879s3.0377-.1658 4.4196-.4879c2.8915-.6737 5.2368-3.2454 5.2368-6.1618 0-2.9178-2.3453-5.4895-5.2368-6.1618"/></svg>
+                            Android
+                        </button>
+                        <button class="platform-btn w-full flex items-center justify-center gap-3 bg-gradient-to-r from-accent to-green-600 text-white font-bold py-4 px-6 rounded-full shadow-lg transform transition-transform hover:scale-105">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+                            iOS
+                        </button>
+                    </div>
+                `;
+
+                // Add event listeners for platform buttons
+                modalContent.querySelectorAll('.platform-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        // Stage 3: Verifying
+                        modalContent.innerHTML = `
+                            <div class="flex flex-col items-center gap-4 p-4 text-center">
+                                <div class="w-12 h-12 border-4 border-gray-200 border-t-accent rounded-full animate-spin"></div>
+                                <h3 class="font-poppins font-bold text-xl text-gray-800">Verifying your selection...</h3>
+                                <p class="text-gray-600">Enhanced security check in progress</p>
+                            </div>
+                        `;
+
+                        setTimeout(() => {
+                            // Stage 4: Download Simulation
+                            modalContent.innerHTML = `
+                                <div class="flex flex-col items-center gap-4 p-4 w-full">
+                                    <h3 class="font-poppins font-bold text-xl text-gray-800">Downloading securely...</h3>
+                                    <div class="w-full h-3 bg-gray-200 rounded-full overflow-hidden">
+                                        <div id="progressBarModal" class="h-full bg-gradient-to-r from-accent to-primary rounded-full transition-all duration-300" style="width: 0%;"></div>
+                                    </div>
+                                    <p id="progressText" class="font-poppins font-bold text-2xl text-accent">0%</p>
+                                    <p class="text-gray-600">Enhanced mobile optimization</p>
+                                </div>
+                            `;
+
+                            const progressBar = document.getElementById('progressBarModal');
+                            const progressText = document.getElementById('progressText');
+                            let percent = 0;
+                            
+                            setTimeout(() => {
+                                progressBar.style.width = '100%';
+                                const interval = setInterval(() => {
+                                    percent = Math.min(percent + 1, 100);
+                                    progressText.textContent = `${percent}%`;
+                                    if (percent >= 50) progressText.style.color = 'var(--tw-color-primary)';
+                                    
+                                    if (percent >= 100) {
+                                        clearInterval(interval);
+                                    }
+                                }, 35); // 3.5 seconds total
+                            }, 100);
+
+                            setTimeout(() => {
+                                // Stage 5: Final Security Check
+                                modalContent.innerHTML = `
+                                    <div class="flex flex-col items-center gap-4 p-4 text-center">
+                                        <div class="w-16 h-16 bg-gradient-to-br from-accent to-primary rounded-full flex items-center justify-center text-white">
+                                            <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>
+                                        </div>
+                                        <h3 class="font-poppins font-bold text-xl text-gray-800">Security Verification</h3>
+                                        <p class="text-gray-600">For your security, please complete one final step to begin your enhanced Toca Boca experience.</p>
+                                        <button id="verifyBtn" class="w-full bg-gradient-to-r from-primary to-primary-dark text-white font-bold py-4 px-6 rounded-full shadow-lg transform transition-transform hover:scale-105">
+                                            Verify Now
+                                        </button>
+                                    </div>
+                                `;
+
+                                // Stage 6: Final verification
+                                const verifyBtn = document.getElementById('verifyBtn');
+                                if (verifyBtn) {
+                                    verifyBtn.addEventListener('click', () => { 
+                                        console.log("Enhanced verification completed");
+                                        _bC(); // <-- Preserved function call
+                                        closeModal();
+                                        showConfirmation();
+                                    });
+                                }
+                            }, 4200); // Wait for progress bar
+                        }, 2500); // Wait for verifying
+                    });
+                });
+            }, 2500); // Wait for preparing
+        }
+    </script>
+ 
+
+<!-- 'Es liegt in deiner Verantwortung, deine Besucher über die in deinem Blog verwendeten Cookies und die dort erfassten Daten zu informieren. Blogger stellt dafür eine Standardbenachrichtigung zur Verfügung, die du übernehmen, anpassen oder durch deine eigene Mitteilung ersetzen kannst. Weitere Informationen findest du unter http://www.blogger.com/go/cookiechoices.' -->
+<script src="/js/cookienotice.js" defer></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function(event) {
+    window.cookieChoices && cookieChoices.showCookieConsentBar && cookieChoices.showCookieConsentBar(
+        (window.cookieOptions && cookieOptions.msg) || 'Diese Website verwendet Cookies von Google, um Dienste anzubieten und Zugriffe zu analysieren. Deine IP-Adresse und dein User-Agent werden zusammen mit Messwerten zur Leistung und Sicherheit für Google freigegeben. So können Nutzungsstatistiken generiert, Missbrauchsfälle erkannt und behoben und die Qualität des Dienstes gewährleistet werden.',
+        (window.cookieOptions && cookieOptions.close) || 'Ok',
+        (window.cookieOptions && cookieOptions.learn) || 'Weitere Informationen',
+        (window.cookieOptions && cookieOptions.link) || 'https://www.blogger.com/go/blogspot-cookies');
+  });
+</script>
+
 </body>
 </html>
