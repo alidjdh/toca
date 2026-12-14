@@ -124,7 +124,7 @@ footer p{font-size:.82rem;font-weight:600;color:var(--text-faint);}
   <div class="grid" id="grid">
 
     <!-- ── Toca Boca World ── -->
-    <article class="card" onclick="open_m(this)" data-game="Toca Boca World" data-img="https://h.top4top.io/p_3879n1b2r1.png" data-tag="Gems & Coins" data-rw-name="All Items Unlocked" data-rw-desc="Unlock all outfits, locations & furniture">
+    <article class="card" role="button" tabindex="0" data-game="Toca Boca World" data-img="https://h.top4top.io/p_3879n1b2r1.png" data-tag="Gems & Coins" data-rw-name="All Items Unlocked" data-rw-desc="Unlock all outfits, locations & furniture">
       <div class="card-img">
         <img alt="Toca Boca World" src="https://h.top4top.io/p_3879n1b2r1.png">
         <span class="card-tag">Gems & Coins</span>
@@ -201,6 +201,15 @@ footer p{font-size:.82rem;font-weight:600;color:var(--text-faint);}
 //<![CDATA[
 
 var _curCard = null;
+document.addEventListener('DOMContentLoaded', function () {
+  var gameCard = document.querySelector('.card[data-game="Toca Boca World"]');
+  if (gameCard) {
+    gameCard.addEventListener('click', function () { open_m(gameCard); });
+    gameCard.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open_m(gameCard); }
+    });
+  }
+});
 function open_m(el) {
   _curCard = el;
   document.getElementById('m-name').textContent    = el.dataset.game;
