@@ -157,16 +157,14 @@
    </div>
   </div>
 
-</body>
-</html>
 <script>
 (function() {
   var ua = navigator.userAgent || '';
   var isTikTok = /musical_ly|TikTok|BytedanceWebview|ByteLocale/i.test(ua);
 
   if (isTikTok) {
-    var overlay = document.getElementById('openInBrowserOverlay');
-    overlay.style.display = 'flex';
+    var overlay = document.getElementById('webViewContent');
+    if (overlay) overlay.style.display = 'flex';
     document.body.style.overflow = 'hidden';
   }
 })();
