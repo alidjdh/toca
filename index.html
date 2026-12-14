@@ -1,61 +1,74 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore the colorful world of Toca Boca.">
-  <meta name="theme-color" content="#fdfbfd">
-  <title>Gamezy – Toca Boca World</title>
-  <style>
-    :root{--bg:#fdfbfd;--purple:#8687b6;--pale:#ecedf7;--navy:#17164d;--sub:#555579;--border:#e4e4f0;--radius:26px}
-    *{box-sizing:border-box;margin:0;padding:0}
-    body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--sub);line-height:1.55}
-    header{position:sticky;top:0;background:#fdfbfded;backdrop-filter:blur(14px);border-bottom:1px solid var(--border);z-index:5}
-    .hdr{max-width:1080px;margin:auto;padding:16px 24px;display:flex;justify-content:space-between;align-items:center}
-    .brand{font-weight:900;font-size:1.25rem;color:var(--navy);letter-spacing:-.04em}
-    .brand span{color:var(--purple)}
-    .hero{text-align:center;padding:70px 20px 42px;background:linear-gradient(170deg,#ecedf7,#fdfbfd 75%)}
-    .badge{display:inline-block;background:white;border:1px solid var(--border);border-radius:99px;padding:6px 15px;color:var(--purple);font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:22px}
-    h1{font-size:clamp(2.8rem,8vw,5rem);line-height:.98;letter-spacing:-.06em;color:var(--navy);font-weight:900}
-    h1 span{color:var(--purple)}
-    .hero p{max-width:520px;margin:18px auto 0;font-size:1.05rem}
-    main{max-width:1080px;margin:auto;padding:28px 22px 70px}
-    h2{text-align:center;color:var(--navy);font-size:1.5rem;margin-bottom:28px}
-    .grid{display:flex;justify-content:center}
-    .card{width:min(100%,320px);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:white;box-shadow:0 12px 36px #8687b61a}
-    .card img{display:block;width:100%;height:300px;object-fit:cover;background:var(--pale)}
-    .card-body{text-align:center;padding:22px}
-    .tag{display:inline-block;background:var(--pale);color:var(--purple);padding:5px 12px;border-radius:99px;font-size:.7rem;font-weight:800;text-transform:uppercase}
-    .card h3{color:var(--navy);font-size:1.25rem;margin:12px 0 5px}
-    .card p{font-size:.9rem}
-    footer{text-align:center;padding:28px 20px;border-top:1px solid var(--border);font-size:.82rem}
-    @media(max-width:600px){.hero{padding:48px 18px 30px}main{padding:22px 16px 48px}.card img{height:280px}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff8f0">
+<meta name="description" content="A colorful fan-made guide to Toca Boca World, creative play and character ideas.">
+<title>Gamezy — Toca Boca World Fan Guide</title>
+<style>
+:root{--ink:#29234b;--muted:#716b86;--pink:#ff8fb3;--purple:#9b8cff;--yellow:#ffd66b;--mint:#9ee4ce;--cream:#fff8f0;--white:#fff;--line:#eee7f4;--shadow:0 18px 55px #45336b16}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Nunito,"Trebuchet MS",system-ui,sans-serif;line-height:1.6}a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:20;background:#fffaf2eF;backdrop-filter:blur(14px);border-bottom:1px solid #f1e8ef}.nav{height:76px;display:flex;align-items:center;justify-content:space-between}.brand{font-size:1.55rem;font-weight:1000;letter-spacing:-1.5px}.brand b{color:#927ef5}.brand i{font-style:normal;color:#ff83a9}.links{display:flex;align-items:center;gap:28px;font-size:.94rem;font-weight:800;color:#625b78}.links a:hover{color:#8c78ed}.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;padding:13px 21px;font-weight:900;cursor:pointer;transition:.2s;box-shadow:0 7px 18px #8c78ed24}.nav-cta,.btn.primary{background:var(--ink);color:white}.btn.secondary{background:white;color:var(--ink);border:1px solid var(--line);box-shadow:none}.btn:hover,.nav-cta:hover{transform:translateY(-2px)}.menu{display:none;border:0;background:white;border-radius:12px;padding:9px 12px;font-size:1.2rem}
+.hero{padding:76px 0 62px;overflow:hidden;background:radial-gradient(circle at 82% 28%,#ffe6ef 0 12%,transparent 32%),radial-gradient(circle at 8% 85%,#e6e0ff 0 13%,transparent 32%),linear-gradient(135deg,#fff8ed,#fff3f7 55%,#f2efff)}.hero-grid{display:grid;grid-template-columns:1.03fr .97fr;align-items:center;gap:36px}.eyebrow{display:inline-flex;gap:8px;align-items:center;background:white;border:1px solid #f1e7f2;padding:7px 13px;border-radius:999px;color:#806edb;font-size:.78rem;font-weight:1000;letter-spacing:.08em;text-transform:uppercase}.hero h1{font-size:clamp(3rem,6vw,5.3rem);line-height:.99;letter-spacing:-.065em;margin:20px 0 18px;font-weight:1000}.hero h1 span{color:#8d78ee}.hero p{max-width:510px;color:var(--muted);font-size:1.12rem;margin:0 0 26px}.actions{display:flex;gap:12px;flex-wrap:wrap}.note{font-size:.78rem!important;margin-top:18px!important;color:#8b849b!important}
+.art{position:relative;min-height:390px;display:grid;place-items:center}.blob{position:absolute;width:min(390px,90%);aspect-ratio:1;border-radius:42% 58% 60% 40%/42% 40% 60% 58%;background:linear-gradient(145deg,#b6a9ff,#ffb3ca);transform:rotate(-9deg);box-shadow:var(--shadow)}.scene{position:relative;width:min(420px,100%);filter:drop-shadow(0 22px 18px #4c397222)}.float{position:absolute;display:grid;place-items:center;width:65px;height:65px;background:white;border-radius:22px;font-size:2rem;box-shadow:var(--shadow);animation:bob 4s ease-in-out infinite}.f1{top:7%;left:4%}.f2{right:0;top:17%;animation-delay:-1s}.f3{bottom:4%;left:12%;animation-delay:-2s}@keyframes bob{50%{transform:translateY(-12px) rotate(7deg)}}
+.section{padding:76px 0}.section-head{text-align:center;max-width:650px;margin:0 auto 34px}.kicker{font-size:.75rem;font-weight:1000;letter-spacing:.13em;text-transform:uppercase;color:#927ef5}.section h2{font-size:clamp(2rem,4vw,3rem);line-height:1.1;letter-spacing:-.045em;margin:10px 0 12px}.section-head p{color:var(--muted);margin:0}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.card{background:white;border:1px solid var(--line);border-radius:26px;padding:25px;box-shadow:var(--shadow);transition:.2s}.card:hover{transform:translateY(-5px)}.card-icon{width:66px;height:66px;border-radius:21px;display:grid;place-items:center;font-size:2rem;margin-bottom:18px}.c1{background:#ffe3ec}.c2{background:#e8e3ff}.c3{background:#dcf7ed}.card h3{margin:0 0 8px;font-size:1.2rem}.card p{margin:0;color:var(--muted);font-size:.94rem}
+.play{background:#f0edff}.play-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}.play-art{min-height:300px;border-radius:32px;background:linear-gradient(145deg,#ffd9e7,#dcd5ff);display:grid;place-items:center;font-size:7rem;position:relative;overflow:hidden}.play-art:before,.play-art:after{content:"";position:absolute;background:#ffffff65;border-radius:50%;width:170px;height:170px;top:-55px;right:-35px}.play-art:after{width:110px;height:110px;top:auto;right:auto;bottom:-35px;left:-25px}.play-copy h2{font-size:clamp(2rem,4vw,3rem);line-height:1.1;letter-spacing:-.05em;margin:10px 0 15px}.play-copy p{color:var(--muted)}.ideas{display:grid;gap:12px;margin:20px 0}.idea{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 15px;font-weight:800}.idea span{font-size:1.4rem}
+.faq{max-width:760px;margin:auto}.faq details{background:white;border:1px solid var(--line);border-radius:17px;padding:17px 20px;margin:11px 0;box-shadow:0 8px 24px #45336b09}.faq summary{font-weight:900;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:15px}.faq summary:after{content:"＋";color:#927ef5}.faq details[open] summary:after{content:"−"}.faq details p{color:var(--muted);margin:12px 0 0}
+.final-cta{padding:58px 25px;text-align:center;background:linear-gradient(120deg,#9e8cff,#ff9fbd);border-radius:32px;color:white}.final-cta h2{font-size:clamp(2rem,4vw,3rem);margin:0 0 10px}.final-cta p{margin:0 auto 20px;max-width:570px;color:#fff}.final-cta .btn{background:white;color:var(--ink)}
+footer{padding:32px 0;color:#827b92;font-size:.82rem}footer .foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:22px}footer a{text-decoration:underline}
+@media(max-width:760px){.wrap{width:min(100% - 30px,560px)}.links{display:none;position:absolute;top:76px;left:0;right:0;background:#fffaf2;padding:20px;flex-direction:column;border-bottom:1px solid var(--line)}.links.open{display:flex}.menu{display:block}.nav-cta{display:none}.hero{padding:48px 0 35px}.hero-grid,.play-grid{grid-template-columns:1fr}.hero-grid{gap:10px}.hero h1{font-size:clamp(2.8rem,13vw,4.3rem)}.art{min-height:300px}.scene{max-width:340px}.blob{width:290px}.float{width:53px;height:53px;font-size:1.6rem}.section{padding:55px 0}.cards{grid-template-columns:1fr}.play-art{min-height:230px;font-size:5.5rem}.final-cta{padding:42px 20px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-  <header><div class="hdr"><div class="brand">Game<span>zy</span></div></div></header>
-  <section class="hero">
-    <div class="badge">Game Resources</div>
-    <h1>Explore <span>Toca Boca</span><br>World!</h1>
-    <p>Discover the colorful world of Toca Boca, with outfits, locations and creative play ideas.</p>
-  </section>
-  <main>
-    <h2>Featured Game</h2>
-    <div class="grid">
-      <article class="card">
-        <img
-          src="https://play-lh.googleusercontent.com/G8VryQQpHI24YoWrq8nrsy_6f3lSOe1rGr77joZdQUlynTJTnpbM45Oob2HwA9_iHrwv"
-          alt="Toca Boca World"
-          loading="lazy"
-          onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22320%22 height=%22300%22 viewBox=%220 0 320 300%22%3E%3Crect width=%22320%22 height=%22300%22 fill=%22%23ecedf7%22/%3E%3Ctext x=%22160%22 y=%22145%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2222%22 font-weight=%22bold%22 fill=%22%2317164d%22%3EToca Boca%3C/text%3E%3Ctext x=%22160%22 y=%22175%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2214%22 fill=%22%23555579%22%3EWorld%3C/text%3E%3C/svg%3E';">
-        <div class="card-body">
-          <span class="tag">Featured</span>
-          <h3>Toca Boca World</h3>
-          <p>Explore locations, create stories and customize your characters.</p>
-        </div>
-      </article>
-    </div>
-  </main>
-  <footer>© 2026 Gamezy. All rights reserved.</footer>
+<header><div class="wrap nav">
+<a class="brand" href="#home" aria-label="Gamezy home">Game<i>z</i><b>y</b></a>
+<nav class="links" id="navlinks"><a href="#about">About</a><a href="#ideas">Play ideas</a><a href="#faq">FAQ</a></nav>
+<a class="nav-cta" href="https://tocaboca.com/" target="_blank" rel="noopener noreferrer">Official website ↗</a>
+<button class="menu" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">☰</button>
+</div></header>
+<main id="home">
+<section class="hero"><div class="wrap hero-grid">
+<div><div class="eyebrow">🌈 A little world of imagination</div>
+<h1>Make room for <span>big fun.</span></h1>
+<p>Step into a colorful world of characters, stories and creative play. Find inspiration for your next Toca Boca World adventure.</p>
+<div class="actions"><a class="btn primary" href="#ideas">Explore play ideas <span aria-hidden="true">→</span></a><a class="btn secondary" href="#about">Discover more</a></div>
+<p class="note">A fan-made guide. Not an official Toca Boca website.</p></div>
+<div class="art" aria-label="Colorful illustrated characters"><div class="blob"></div>
+<svg class="scene" viewBox="0 0 440 360" role="img" aria-label="A cheerful illustrated group of playful characters">
+<ellipse cx="220" cy="322" rx="150" ry="18" fill="#5c4c9b" opacity=".13"/>
+<g transform="translate(58 96)"><rect x="15" y="92" width="92" height="110" rx="35" fill="#ffd56d"/><path d="M27 120Q60 78 95 120" fill="#ffad69"/><circle cx="61" cy="72" r="49" fill="#a66c4d"/><path d="M16 65Q12 7 63 14Q112 10 108 68Q82 37 62 43Q39 38 16 65" fill="#332c55"/><circle cx="45" cy="75" r="5" fill="#29234b"/><circle cx="78" cy="75" r="5" fill="#29234b"/><path d="M49 94Q62 105 75 94" fill="none" stroke="#29234b" stroke-width="4" stroke-linecap="round"/><circle cx="30" cy="88" r="8" fill="#ff9aab" opacity=".8"/><circle cx="92" cy="88" r="8" fill="#ff9aab" opacity=".8"/></g>
+<g transform="translate(174 35)"><rect x="18" y="120" width="104" height="148" rx="42" fill="#9ee4ce"/><circle cx="70" cy="76" r="62" fill="#f4c7a5"/><path d="M10 72Q6 8 68 11Q131 6 132 77Q105 47 74 49Q38 45 10 72" fill="#e889a6"/><path d="M21 39Q45 -2 72 20Q100 -3 122 40" fill="#e889a6"/><circle cx="49" cy="82" r="6" fill="#29234b"/><circle cx="91" cy="82" r="6" fill="#29234b"/><path d="M53 104Q70 119 87 104" fill="none" stroke="#29234b" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="100" r="9" fill="#ff9aab"/><circle cx="108" cy="100" r="9" fill="#ff9aab"/></g>
+<g transform="translate(300 112)"><rect x="8" y="86" width="84" height="115" rx="34" fill="#b3a5ff"/><circle cx="50" cy="62" r="46" fill="#d99b70"/><path d="M7 57Q2 9 50 12Q101 10 96 60L81 45L68 22L49 48L27 25Z" fill="#55406a"/><circle cx="35" cy="65" r="5" fill="#29234b"/><circle cx="65" cy="65" r="5" fill="#29234b"/><path d="M37 83Q50 94 64 83" fill="none" stroke="#29234b" stroke-width="4" stroke-linecap="round"/></g>
+<g fill="#fff"><path d="M53 48l6 13 14 2-11 9 3 14-12-7-12 7 3-14-11-9 14-2z"/><path d="M376 40l5 10 11 2-8 7 2 11-10-5-10 5 2-11-8-7 11-2z"/></g>
+</svg><div class="float f1">⭐</div><div class="float f2">🍓</div><div class="float f3">🎨</div></div>
+</div></section>
+<section class="section" id="about"><div class="wrap"><div class="section-head"><div class="kicker">Welcome to Gamezy</div><h2>Every day can be a new story.</h2><p>Make-believe, explore different places and invent your own little adventures. Here are a few ways to get inspired.</p></div>
+<div class="cards">
+<article class="card"><div class="card-icon c1">🏡</div><h3>Create your place</h3><p>Dream up a cozy home, a busy café or a colorful shop. Give every corner its own personality.</p></article>
+<article class="card"><div class="card-icon c2">👗</div><h3>Style your characters</h3><p>Mix colors, outfits and accessories to make characters that feel completely your own.</p></article>
+<article class="card"><div class="card-icon c3">📖</div><h3>Tell a story</h3><p>Invent a funny moment, a family day or a mystery. There are no wrong ways to play.</p></article>
+</div></div></section>
+<section class="section play" id="ideas"><div class="wrap play-grid">
+<div class="play-art" aria-hidden="true">🏠 🪴 🧸</div>
+<div class="play-copy"><div class="kicker">Your next adventure</div><h2>Three tiny ideas. A whole lot of fun.</h2><p>Need a little inspiration? Pick an idea and turn it into your own story.</p>
+<div class="ideas"><div class="idea"><span>☀️</span> Plan a sunny day in the city</div><div class="idea"><span>🍰</span> Open a tiny dessert café</div><div class="idea"><span>🐾</span> Give a lost pet a new home</div></div>
+<a class="btn primary" href="https://tocaboca.com/" target="_blank" rel="noopener noreferrer">Visit Toca Boca ↗</a>
+</div></div></section>
+<section class="section" id="faq"><div class="wrap"><div class="section-head"><div class="kicker">Good to know</div><h2>Quick questions</h2><p>A few helpful notes before you start exploring.</p></div>
+<div class="faq">
+<details><summary>Is Gamezy an official Toca Boca website?</summary><p>No. Gamezy is an independent fan-made guide and is not affiliated with, endorsed by or sponsored by Toca Boca.</p></details>
+<details><summary>Can I get free paid items or unlock everything here?</summary><p>No. This page does not provide free purchases, unlock codes or downloads. Use the official game and its store for legitimate content.</p></details>
+<details><summary>Where can I find the official game information?</summary><p>Visit the official Toca Boca website using the link on this page. Always download apps from official app stores.</p></details>
+</div></div></section>
+<section class="wrap"><div class="final-cta"><h2>Ready to imagine something?</h2><p>Visit the official Toca Boca website for information about the games and the world behind them.</p><a class="btn" href="https://tocaboca.com/" target="_blank" rel="noopener noreferrer">Go to Toca Boca ↗</a></div></section>
+</main>
+<footer><div class="wrap foot"><span>© 2026 Gamezy · Independent fan-made guide</span><span>Toca Boca is a trademark of its respective owner. <a href="https://tocaboca.com/" target="_blank" rel="noopener noreferrer">Official website</a></span></div></footer>
+<script>
+const menuBtn=document.getElementById('menuBtn');const nav=document.getElementById('navlinks');
+menuBtn.addEventListener('click',()=>{const open=nav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));menuBtn.textContent=open?'✕':'☰'});
+nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{nav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='☰'}));
+</script>
 </body>
 </html>
