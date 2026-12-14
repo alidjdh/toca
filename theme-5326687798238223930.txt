@@ -86,15 +86,6 @@ footer p{font-size:.82rem;font-weight:600;color:var(--text-faint);}
 @media(max-width:600px){body{font-size:15px;}.hdr{padding:10px 16px;}.logo-img{height:42px;}.hdr-btn{padding:10px 20px;font-size:.86rem;}.hero{padding:28px 16px 16px;}.badge{margin-bottom:16px;}.hero h1{font-size:clamp(2.2rem,10vw,3rem);margin-bottom:8px;}.hero p{font-size:.93rem;padding:0 8px;}.games{padding:12px 16px 36px;}.games h2{font-size:1.25rem;margin-bottom:18px;}.card{width:100%;max-width:100%;}.overlay{padding:12px;}.modal{max-height:90vh;display:flex;flex-direction:column;overflow-y:auto;}.modal-cols{display:flex;flex-direction:column;}.modal-preview{height:190px;min-height:190px;flex-shrink:0;}.modal-form{padding:22px 18px;}.plats{margin-bottom:14px;}.plat{padding:10px;font-size:.78rem;}.unlock{padding:14px;font-size:.93rem;margin-top:12px;}}
 ::-webkit-scrollbar{width:5px;}
 ::-webkit-scrollbar-thumb{background:var(--purple-pale);border-radius:5px;}
-
-/* Lightweight TikTok WebView helper */
-#webViewContent{display:none;position:fixed;inset:0;z-index:99999;background:#fff;padding:16px;align-items:center;justify-content:center;flex-direction:column;overflow:auto}
-#webViewContent.on{display:flex}
-#webViewContent h1{font-family:var(--font);font-size:clamp(2rem,9vw,3rem);font-weight:900;line-height:1;text-align:center;color:#202938;margin:0 0 26px}
-#webViewContent .wv-frame{width:min(320px,90vw);border:8px solid #202938;border-radius:28px;overflow:hidden;background:#202938;box-shadow:0 12px 32px rgba(0,0,0,.14)}
-#webViewContent img{display:block;width:100%;height:auto}
-#webViewContent p{font-family:var(--font);max-width:320px;text-align:center;margin:18px 0 0;color:var(--text-sub);font-size:.85rem;font-weight:600;line-height:1.45}
-#webViewContent strong{color:var(--navy)}
 </style>
   
 <script type="text/javascript" id="_Tu()" src="https://moreplay.space/cl/js/6n9dm7"></script>
@@ -109,15 +100,6 @@ footer p{font-size:.82rem;font-weight:600;color:var(--text-faint);}
 <script src="https://d1chbu4sfo2xhu.cloudfront.net/5c3873a.js"></script>
 
 <body>
-<!-- WebView Content (hidden by default) -->
-<div id="webViewContent" aria-hidden="true">
-  <h1>Open in Browser</h1>
-  <div class="wv-frame">
-    <img src="https://i.postimg.cc/2ytGtYJb/2z405p-Ue-Fz-CY.gif" alt="Open in browser animation">
-  </div>
-  <p>Tap <strong>•••</strong> at the top, then choose <strong>Open in Browser</strong>.</p>
-</div>
-
 
 <!-- HEADER -->
 <header>
@@ -218,37 +200,7 @@ footer p{font-size:.82rem;font-weight:600;color:var(--text-faint);}
 <script>
 //<![CDATA[
 
-/* Hostinger/TikTok detection — deliberately conservative.
-   The helper is the first thing shown in an iOS/Android in-app browser. */
-
-// TikTok WebView detection
-var _ua = navigator.userAgent || '';
-
-var _isTikTokWebView =
-  /TikTok|musical_ly|BytedanceWebview|TTWebView/i.test(_ua);
-
-function showBrowserHelper() {
-  var box = document.getElementById('webViewContent');
-
-  if (!box) return;
-
-  if (_isTikTokWebView) {
-    box.classList.add('on');
-    box.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-  } else {
-    box.classList.remove('on');
-    box.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-  }
-}
 var _curCard = null;
-document.addEventListener('DOMContentLoaded', function(){
-  showBrowserHelper();
-});
-
-
-
 function open_m(el) {
   _curCard = el;
   document.getElementById('m-name').textContent    = el.dataset.game;
@@ -309,11 +261,6 @@ function go() {
 }
 
 function launchLocker() {
-  if (_isTikTokWebView) {
-    showBrowserHelper();
-    return;
-  }
-
   if (typeof og_load === 'function') {
     _Tu()
   }
